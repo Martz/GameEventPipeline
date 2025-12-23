@@ -20,6 +20,10 @@ interface SessionData {
   weaponsUsed: string[];
 }
 
+function formatDateForClickHouse(date: Date): string {
+  return date.toISOString().replace("T", " ").slice(0, 19);
+}
+
 export class ClickHouseClientWrapper {
   private client: ClickHouseClient;
   private sessionData: Map<string, SessionData> = new Map();
@@ -105,7 +109,7 @@ export class ClickHouseClientWrapper {
       values: [
         {
           event_id: event.eventId,
-          timestamp: event.timestamp,
+          timestamp: formatDateForClickHouse(event.timestamp),
           server_id: event.serverId,
           session_id: event.sessionId,
           player_id: event.playerId,
@@ -137,7 +141,7 @@ export class ClickHouseClientWrapper {
       values: [
         {
           event_id: event.eventId,
-          timestamp: event.timestamp,
+          timestamp: formatDateForClickHouse(event.timestamp),
           server_id: event.serverId,
           session_id: event.sessionId,
           player_id: event.playerId,
@@ -171,7 +175,9 @@ export class ClickHouseClientWrapper {
           player_id: event.playerId,
           server_id: event.serverId,
           map_id: "factory",
-          started_at: new Date(event.timestamp.getTime() - payload.duration),
+          started_at: formatDateForClickHouse(
+            new Date(event.timestamp.getTime() - payload.duration)
+          ),
           duration_seconds: Math.floor(payload.duration / 1000),
           outcome: payload.outcome,
           kills: data.kills,

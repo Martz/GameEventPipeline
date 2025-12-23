@@ -1,3 +1,4 @@
+import { randomUUID } from "crypto";
 import { QdrantClient } from "@qdrant/js-client-rest";
 import { GameEvent, EventTypes } from "@game-pipeline/common";
 
@@ -110,7 +111,7 @@ export class QdrantClientWrapper {
       wait: true,
       points: [
         {
-          id: sessionId.replace(/[^a-zA-Z0-9]/g, "").slice(0, 32),
+          id: randomUUID(),
           vector,
           payload: {
             sessionId,
