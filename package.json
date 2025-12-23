@@ -6,9 +6,17 @@
   "scripts": {
     "build": "pnpm -r build",
     "clean": "pnpm -r clean",
-    "lint": "pnpm -r lint"
+    "lint": "pnpm -r lint",
+    "infra:up": "docker compose up -d",
+    "infra:down": "docker compose down",
+    "infra:logs": "docker compose logs -f",
+    "emulator": "node packages/game-emulator/dist/index.js",
+    "ingestion": "node packages/ingestion-service/dist/index.js",
+    "query": "node packages/query-service/dist/index.js",
+    "demo": "concurrently \"pnpm ingestion\" \"sleep 2 && pnpm emulator\""
   },
   "devDependencies": {
+    "concurrently": "^8.2.0",
     "typescript": "^5.3.0"
   }
 }
